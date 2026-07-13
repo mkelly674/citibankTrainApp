@@ -13,7 +13,7 @@ class main:
         if username == "admin" and password == "admin":
             print("Login successful")
         else:
-            print("Invalid username or password")
+            print("Invalid username or password or you are not an admin")
             return self.login()
 
 class Bank:
