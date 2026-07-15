@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap');
+
+:root {
+  --dash-bg-a: #f6efe6;
+  --dash-bg-b: #d8ebf3;
+  --dash-card: #fffdf9;
+  --dash-text: #1e2e39;
+  --dash-muted: #5a6e7c;
+  --dash-accent: #be4329;
+  --dash-brand: #1f5d78;
+  --dash-border: #d6e5ec;
+}
+
+.dashboard-page {
+  min-height: 100svh;
+  padding: 1rem;
+}
+
+.dashboard-shell {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  border-radius: 24px;
+  border: 1px solid #dfd5c8;
+  padding: 1rem;
+  background:
+    radial-gradient(circle at 8% 8%, #fff8f0 0%, transparent 34%),
+    radial-gradient(circle at 92% 8%, #d4eef7 0%, transparent 35%),
+    linear-gradient(160deg, var(--dash-bg-a) 0%, var(--dash-bg-b) 100%);
+  box-shadow: 0 20px 54px rgba(30, 46, 57, 0.12);
+  color: var(--dash-text);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+}
+
+.dashboard-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.dashboard-eyebrow {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  color: var(--dash-brand);
+  font-weight: 700;
+}
+
+.dashboard-topbar h1 {
+  margin: 0.4rem 0 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.2rem);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.summary-card {
+  border-radius: 16px;
+  border: 1px solid var(--dash-border);
+  background: var(--dash-card);
+  padding: 0.9rem;
+}
+
+.summary-card p {
+  margin: 0;
+  color: var(--dash-muted);
+}
+
+.summary-card h2 {
+  margin: 0.35rem 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1.3rem;
+}
+
+.summary-card span {
+  color: #2b865f;
+  font-size: 0.87rem;
+  font-weight: 700;
+}
+
+.dashboard-content {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 0.8rem;
+}
+
+.panel {
+  border-radius: 16px;
+  border: 1px solid var(--dash-border);
+  background: var(--dash-card);
+  padding: 0.9rem;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.panel-head h3 {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1.05rem;
+}
+
+.panel-head span {
+  color: var(--dash-muted);
+  font-size: 0.85rem;
+}
+
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.dash-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 0.62rem 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dash-btn-primary {
+  border-radius: 999px;
+  background: linear-gradient(120deg, #c44e2d, #b13f3f);
+  color: #fff;
+}
+
+.dash-btn-ghost {
+  text-align: left;
+  background: #eef7fc;
+  color: #1f6079;
+}
+
+.dash-link-btn {
+  border: 0;
+  background: transparent;
+  color: #1e647f;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.transfer-form {
+  margin-top: 0.8rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.transfer-form h3 {
+  margin: 0.2rem 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1rem;
+}
+
+.transfer-form label {
+  font-size: 0.85rem;
+  color: #355667;
+  font-weight: 700;
+}
+
+.transfer-form input {
+  border: 1px solid #bdd5e0;
+  border-radius: 10px;
+  padding: 0.58rem 0.66rem;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.55rem 0.45rem;
+  border-bottom: 1px solid #deebf1;
+  white-space: nowrap;
+}
+
+th {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dash-muted);
+  font-size: 0.78rem;
+}
+
+td {
+  color: #1f3644;
+}
+
+@media (max-width: 920px) {
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .dashboard-page {
+    padding: 0.7rem;
+  }
+
+  .dashboard-shell {
+    padding: 0.75rem;
+    border-radius: 18px;
+  }
+
+  .dashboard-topbar {
+    flex-direction: column;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
+  }
+}
