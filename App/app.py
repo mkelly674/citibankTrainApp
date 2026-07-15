@@ -2,12 +2,16 @@ import os
 from pathlib import Path
 
 from flask import Flask, jsonify
+from flask_cors import CORS
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
 from Admin import register_admin_routes
+from loginRegister import login_registration_routes
+from customer import register_customer_routes
 
 app = Flask(__name__)
+CORS(app, resources={r"/api/*": {"origins": "*"}})
 
 CURRENT_FILE = Path(__file__).resolve()
 PROJECT_ROOT = CURRENT_FILE.parent.parent
@@ -49,6 +53,8 @@ def get_db():
 def get_accounts_collection():
     return get_db()["accounts"]
 
+def get_users_collection():
+    return get_db()["users"]
 
 def serialize_account(account):
     if account is None:
@@ -106,7 +112,8 @@ def seed_default_accounts():
 
 seed_default_accounts()
 register_admin_routes(app, get_accounts_collection, serialize_account, seed_default_accounts)
-
+register_customer_routes(app, get_accounts_collection, serialize_account)
+login_registration_routes(app, get_accounts_collection, get_users_collection, serialize_account)
 
 @app.route("/api/hello", methods=["GET"])
 def hello_world():
