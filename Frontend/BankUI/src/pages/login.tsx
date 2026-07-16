@@ -3,9 +3,11 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { loginCustomer } from '../services/bankApi'
+import { useAuth } from '../context/AuthContext'
 
 function Login() {
 	const navigate = useNavigate()
+	const { login } = useAuth()
 	const [email, setEmail] = useState('')
 	const [password, setPassword] = useState('')
 	const [rememberMe, setRememberMe] = useState(false)
@@ -24,12 +26,8 @@ function Login() {
 		setIsSubmitting(true)
 		try {
 			const response = await loginCustomer(email.trim(), password)
-			if (response.status === 'success' && response.user) {
-				if (rememberMe) {
-					localStorage.setItem('bankui_user', JSON.stringify(response.user))
-				} else {
-					sessionStorage.setItem('bankui_user', JSON.stringify(response.user))
-				}
+			if (response.status === 'success' && response.user && response.access_token && response.refresh_token) {
+				login(response.access_token, response.refresh_token, response.user, rememberMe)
 				navigate('/dashboard')
 				return
 			}

@@ -44,6 +44,12 @@ if not app.config["MONGO_URI"] or not app.config["MONGO_DBNAME"]:
         "Set them in a .env file or your environment before starting the app."
     )
 
+jwt_secret = os.getenv("JWT_SECRET_KEY", "")
+if len(jwt_secret) < 32:
+    raise RuntimeError(
+        "JWT_SECRET_KEY must be set in the environment and be at least 32 characters long."
+    )
+
 
 def get_db():
     client = MongoClient(app.config["MONGO_URI"], serverSelectionTimeoutMS=2000)
@@ -55,6 +61,9 @@ def get_accounts_collection():
 
 def get_users_collection():
     return get_db()["users"]
+
+def get_refresh_tokens_collection():
+    return get_db()["refresh_tokens"]
 
 def serialize_account(account):
     if account is None:
@@ -113,14 +122,8 @@ def seed_default_accounts():
 seed_default_accounts()
 register_admin_routes(app, get_accounts_collection, serialize_account, seed_default_accounts)
 register_customer_routes(app, get_accounts_collection, serialize_account)
-login_registration_routes(app, get_accounts_collection, get_users_collection, serialize_account)
+login_registration_routes(app, get_accounts_collection, get_users_collection, serialize_account, get_refresh_tokens_collection)
 
-@app.route("/api/hello", methods=["GET"])
-def hello_world():
-    return jsonify({
-        "status": "success",
-        "message": "Hello from your local Flask API!"
-    })
 
 
 if __name__ == "__main__":

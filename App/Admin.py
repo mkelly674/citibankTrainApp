@@ -1,9 +1,12 @@
 from flask import jsonify, request
 from pymongo.errors import PyMongoError
 
+from auth import require_admin
+
 
 def register_admin_routes(app, get_accounts_collection, serialize_account, seed_default_accounts):
 	@app.route("/api/admin/accounts/seed", methods=["GET","POST"])
+	@require_admin
 	def seed_accounts():
 		result = seed_default_accounts()
 		if result.get("status") == "error":
@@ -11,6 +14,7 @@ def register_admin_routes(app, get_accounts_collection, serialize_account, seed_
 		return jsonify(result)
 
 	@app.route("/api/admin/accounts", methods=["GET"])
+	@require_admin
 	def get_all_accounts():
 		try:
 			collection = get_accounts_collection()
@@ -37,6 +41,7 @@ def register_admin_routes(app, get_accounts_collection, serialize_account, seed_
 			}), 500
 
 	@app.route("/api/admin/accounts/<account_id>", methods=["DELETE"])
+	@require_admin
 	def delete_account(account_id):
 		try:
 			numeric_account_id = int(account_id)
@@ -67,6 +72,7 @@ def register_admin_routes(app, get_accounts_collection, serialize_account, seed_
 			}), 500
 
 	@app.route("/api/admin/accounts/<account_id>/balance", methods=["PUT"])
+	@require_admin
 	def change_account_balance(account_id):
 		try:
 			numeric_account_id = int(account_id)

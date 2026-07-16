@@ -1,8 +1,15 @@
-from flask import jsonify, request
+from flask import g, jsonify, request
 from pymongo.errors import PyMongoError
+
+from auth import require_auth
 
 
 def register_customer_routes(app, get_accounts_collection, serialize_account):
+    def _owns_resource(username: str) -> bool:
+        """Return True if the authenticated user may access this username's resources."""
+        user = g.current_user
+        return user.get("name") == username or user.get("role") == "admin"
+
     account_type_aliases = {
         "checking": "checking",
         "current": "checking",
@@ -16,8 +23,11 @@ def register_customer_routes(app, get_accounts_collection, serialize_account):
         return account_type_aliases.get(str(account_type).strip().lower())
 
     @app.route("/api/customers/<username>/accounts", methods=["GET"])
+    @require_auth
     def get_customer_accounts(username):
         """Return balances for all accounts belonging to the customer."""
+        if not _owns_resource(username):
+            return jsonify({"status": "error", "message": "Access denied"}), 403
         try:
             collection = get_accounts_collection()
             accounts = list(
@@ -49,8 +59,11 @@ def register_customer_routes(app, get_accounts_collection, serialize_account):
             }), 500
 
     @app.route("/api/customers/<username>/balance", methods=["GET"])
+    @require_auth
     def get_customer_balance(username):
         """Return account balances and total available balance for a customer."""
+        if not _owns_resource(username):
+            return jsonify({"status": "error", "message": "Access denied"}), 403
         try:
             collection = get_accounts_collection()
             accounts = list(
@@ -86,8 +99,11 @@ def register_customer_routes(app, get_accounts_collection, serialize_account):
             }), 500
 
     @app.route("/api/customers/<username>/accounts/<account_type>/balance", methods=["GET"])
+    @require_auth
     def get_account_balance(username, account_type):
         """Return balance for one account type (checking/current/savings)."""
+        if not _owns_resource(username):
+            return jsonify({"status": "error", "message": "Access denied"}), 403
         normalized_account_type = normalize_account_type(account_type)
         if not normalized_account_type:
             return jsonify({
@@ -115,8 +131,11 @@ def register_customer_routes(app, get_accounts_collection, serialize_account):
             return jsonify({"status": "error", "message": f"MongoDB connection failed: {exc}"}), 500
 
     @app.route("/api/customers/<username>/accounts/<account_type>/deposit", methods=["POST"])
+    @require_auth
     def deposit(username, account_type):
         """Deposit an amount into the specified account type (checking or savings)."""
+        if not _owns_resource(username):
+            return jsonify({"status": "error", "message": "Access denied"}), 403
         normalized_account_type = normalize_account_type(account_type)
         if not normalized_account_type:
             return jsonify({
@@ -164,8 +183,11 @@ def register_customer_routes(app, get_accounts_collection, serialize_account):
             return jsonify({"status": "error", "message": f"MongoDB connection failed: {exc}"}), 500
 
     @app.route("/api/customers/<username>/accounts/<account_type>/withdraw", methods=["POST"])
+    @require_auth
     def withdraw(username, account_type):
         """Withdraw an amount from the specified account type (checking or savings)."""
+        if not _owns_resource(username):
+            return jsonify({"status": "error", "message": "Access denied"}), 403
         normalized_account_type = normalize_account_type(account_type)
         if not normalized_account_type:
             return jsonify({
@@ -223,8 +245,11 @@ def register_customer_routes(app, get_accounts_collection, serialize_account):
 
     @app.route("/api/customers/<username>/accounts/transfer", methods=["POST"])
     @app.route("/api/customers/<username>/transfer", methods=["POST"])
+    @require_auth
     def transfer(username):
         """Transfer an amount between a customer's checking and savings accounts."""
+        if not _owns_resource(username):
+            return jsonify({"status": "error", "message": "Access denied"}), 403
         payload = request.get_json(silent=True) or {}
         from_type = normalize_account_type(payload.get("from_account_type"))
         to_type = normalize_account_type(payload.get("to_account_type"))
