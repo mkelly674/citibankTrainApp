@@ -125,6 +125,6 @@ register_customer_routes(app, get_accounts_collection, serialize_account)
 login_registration_routes(app, get_accounts_collection, get_users_collection, serialize_account, get_refresh_tokens_collection)
 
 
-
-if __name__ == "__main__":
-    app.run(debug=True, host='0.0.0.0')
+if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 5000))
+    app.run(host='0.0.0.0', port=port, debug=True)
