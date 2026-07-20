@@ -127,4 +127,4 @@ login_registration_routes(app, get_accounts_collection, get_users_collection, se
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=True, host='0.0.0.0')
