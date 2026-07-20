@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap');
+
+:root {
+  --landing-bg-1: #f6efe5;
+  --landing-bg-2: #dbeaf2;
+  --landing-card: #fffdf9;
+  --landing-ink: #1f2d3a;
+  --landing-muted: #4b6070;
+  --landing-accent: #bf3d2a;
+  --landing-accent-2: #1d5771;
+  --landing-border: #eadcc9;
+}
+
+.landing-page {
+  min-height: 100svh;
+  width: min(1120px, 100% - 2rem);
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 15% -10%, #fff8ee 0%, transparent 38%),
+    radial-gradient(circle at 92% 5%, #d2edf7 0%, transparent 34%),
+    linear-gradient(160deg, var(--landing-bg-1) 0%, var(--landing-bg-2) 100%);
+  box-shadow: 0 20px 52px rgba(31, 45, 58, 0.12);
+  color: var(--landing-ink);
+  font-family: 'Manrope', 'Segoe UI', sans-serif;
+}
+
+.hero {
+  border: 1px solid var(--landing-border);
+  border-radius: 24px;
+  background: rgba(255, 253, 249, 0.78);
+  backdrop-filter: blur(6px);
+  padding: 1rem;
+}
+
+.hero-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.brand {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  color: var(--landing-accent-2);
+  font-weight: 700;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 1rem;
+}
+
+.hero-kicker {
+  margin: 0;
+  color: var(--landing-accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hero-copy h1 {
+  margin: 0.45rem 0 0.65rem;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.9rem);
+  line-height: 1.12;
+}
+
+.hero-copy p {
+  margin: 0;
+  color: var(--landing-muted);
+  max-width: 58ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.62rem 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(120deg, #c24b2c, #a83a3a);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(168, 58, 58, 0.25);
+}
+
+.btn-outline {
+  background: #fff7ea;
+  color: var(--landing-accent);
+  border: 1px solid #f1c8a6;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: var(--landing-accent-2);
+  border: 1px solid #bed5e1;
+}
+
+.hero-card {
+  border-radius: 18px;
+  border: 1px solid #d7e6ee;
+  padding: 1rem;
+  background: #fff;
+}
+
+.hero-card h2 {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1.2rem;
+}
+
+.hero-card ul {
+  margin: 0.8rem 0 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.5rem;
+  color: var(--landing-muted);
+}
+
+.stats {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.stats article {
+  border-radius: 16px;
+  border: 1px solid #d5e3e8;
+  padding: 0.8rem;
+  background: #fff;
+}
+
+.stats h3 {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1.4rem;
+}
+
+.stats p {
+  margin: 0.25rem 0 0;
+  color: var(--landing-muted);
+}
+
+.features {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.feature-card {
+  border-radius: 16px;
+  padding: 0.95rem;
+  border: 1px solid #d4e3e9;
+  background: #fff;
+}
+
+.feature-card h3 {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1.03rem;
+}
+
+.feature-card p {
+  margin: 0.45rem 0 0;
+  color: var(--landing-muted);
+}
+
+.onboarding {
+  margin-top: 1rem;
+  border-radius: 16px;
+  border: 1px solid #d8e7ec;
+  background: #fff;
+  padding: 1rem;
+}
+
+.onboarding h2 {
+  margin: 0;
+  font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+  font-size: 1.2rem;
+}
+
+.onboarding ol {
+  margin: 0.8rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+  color: var(--landing-muted);
+}
+
+@media (max-width: 940px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+  }
+
+  .stats,
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-page {
+    width: min(1120px, 100% - 1rem);
+    margin: 0.8rem auto;
+    padding: 0.8rem;
+    border-radius: 20px;
+  }
+
+  .hero {
+    padding: 0.85rem;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(1.55rem, 8.4vw, 2rem);
+  }
+}
