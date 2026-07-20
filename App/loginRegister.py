@@ -3,7 +3,7 @@ from pymongo.errors import PyMongoError
 from flask_bcrypt import Bcrypt
 from datetime import datetime, timezone
 
-from auth import create_access_token, create_refresh_token, decode_refresh_token
+from .auth import create_access_token, create_refresh_token, decode_refresh_token
 
 
 bcrypt = Bcrypt()
