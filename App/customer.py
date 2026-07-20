@@ -1,7 +1,7 @@
 from flask import g, jsonify, request
 from pymongo.errors import PyMongoError
 
-from auth import require_auth
+from .auth import require_auth
 
 
 def register_customer_routes(app, get_accounts_collection, serialize_account):
