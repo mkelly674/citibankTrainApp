@@ -6,7 +6,7 @@ from flask_cors import CORS
 from pymongo import MongoClient
 from pymongo.errors import PyMongoError
 
-from Admin import register_admin_routes
+from .Admin import register_admin_routes
 from loginRegister import login_registration_routes
 from customer import register_customer_routes
 
