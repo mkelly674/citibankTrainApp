@@ -1,7 +1,7 @@
 from flask import jsonify, request
 from pymongo.errors import PyMongoError
 
-from auth import require_admin
+from .auth import require_admin
 
 
 def register_admin_routes(app, get_accounts_collection, serialize_account, seed_default_accounts):
